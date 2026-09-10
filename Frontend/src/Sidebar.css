@@ -6,18 +6,21 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    
+}
+.history{
     overflow-y: scroll;
 }
 
-.sidebar::-webkit-scrollbar {
+.history::-webkit-scrollbar {
   width: 6px;
 }
 
-.sidebar::-webkit-scrollbar-track {
+.history::-webkit-scrollbar-track {
   background: #100f0f;
 }
 
-.sidebar::-webkit-scrollbar-thumb {
+.history::-webkit-scrollbar-thumb {
   background: #999;
   border-radius: 10px;
 }
@@ -78,4 +81,24 @@ button:hover{
     font-size: 14px;
     text-align: center;
     border-top: solid .25px rgba(255, 255, 255, .5);
+}
+
+.history li {
+    position: relative;
+    padding-right: 23px;
+}
+.fa-trash{
+    opacity: 0;
+    position: absolute;
+    right: 10px;
+}
+
+.history li:hover .fa-trash{
+    opacity: 1;
+    color: #fff;
+    margin : 2px;
+}
+
+.fa-trash:hover{
+    color: #f87171 !important;
 }

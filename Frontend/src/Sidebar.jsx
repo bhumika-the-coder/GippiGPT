@@ -46,6 +46,24 @@ function Sidebar() {
             console.log(e);
         }
     }
+
+    const deleteThread = async(ThreadId)=>{
+        try{
+            const response = await fetch(`http://localhost:5000/api/thread/${ThreadId}`,{method:"DELETE"});
+            const res = response.json();
+            console.log(res);
+
+            //updated thread re-render
+            setAllThreads(prev => prev.filter(thread=> thread.threadId !== ThreadId));
+
+            if(ThreadId  === currThreadId){
+                createNewChat();
+            }
+        }catch(e){
+            console.log(e);
+        }
+    }
+
     return ( 
         <section className="sidebar">
             <button onClick={createNewChat}>
@@ -60,7 +78,12 @@ function Sidebar() {
                     allThreads.map((thread,idx)=>(
                         <li key={idx} 
                         onClick={()=>changeThread(thread.threadId)}> {thread.title}
-                         <i class="fa-solid fa-trash"></i>
+                         <i className="fa-solid fa-trash "
+                            onClick={(e)=>{
+                                e.stopPropagation();//eventBubbling
+                                deleteThread(thread.threadId);
+                            }}
+                        ></i>
                         </li>
                     ))
                 }
