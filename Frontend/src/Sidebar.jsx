@@ -1,8 +1,54 @@
+import { useContext, useEffect } from "react";
 import "./Sidebar.css";
+import { MyContext } from "./MyContext";
+import { v1 as uuidv1 } from "uuid";
+
 function Sidebar() {
+    const {allThreads,setAllThreads ,currThreadId, setNewChat,setPrompt,setReply,setcurrthreadId,setPrevChats} = useContext(MyContext);
+    const getAllThreads = async ()=>{
+        try{
+            const response = await fetch("http://localhost:5000/api/thread");
+            const res = await response.json();
+            const filteredData = res.map( thread => ({
+                threadId : thread.threadId, 
+                title : thread.title
+            }))
+            console.log(filteredData);
+            setAllThreads(filteredData);
+            //threadId , title
+        }catch(e){
+            console.log(e);
+        }
+    };
+
+    useEffect(()=>{
+        getAllThreads();
+    },[currThreadId]);
+
+    const createNewChat = () =>{
+        setNewChat(true);
+        setPrompt("");
+        setReply(null);
+        setcurrthreadId(uuidv1());
+        setPrevChats([]);
+    }
+
+    const changeThread = async(newThreadId)=>{
+        setcurrthreadId(newThreadId);
+
+        try{
+           const response = await fetch(`http://localhost:5000/api/thread/${newThreadId}`);
+           const res = await response.json();
+           setPrevChats(res);
+           setNewChat(false);
+           setReply(null);
+        }catch(e){
+            console.log(e);
+        }
+    }
     return ( 
         <section className="sidebar">
-            <button>
+            <button onClick={createNewChat}>
                 <img className="logo" src="src/assets/logo.png" alt="logo"/>
                 <span>
                 <i className="fa-regular fa-pen-to-square"></i>
@@ -10,9 +56,14 @@ function Sidebar() {
             </button>
 
             <ul className="history">
-                <li>history1</li>
-                <li>history 2</li>
-                <li>history 3</li>
+                {
+                    allThreads.map((thread,idx)=>(
+                        <li key={idx} 
+                        onClick={()=>changeThread(thread.threadId)}> {thread.title}
+                         <i class="fa-solid fa-trash"></i>
+                        </li>
+                    ))
+                }
             </ul>
 
             <div className="sign">

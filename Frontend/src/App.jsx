@@ -1,17 +1,39 @@
-import './App.css';
+import "./App.css";
 import Sidebar from "./Sidebar";
 import ChatWindow from "./ChatWindow";
-import {MyContext} from "./MyContext";
+import { MyContext } from "./MyContext";
+import { useState } from "react";
+import { v1 as uuidv1 } from "uuid";
 function App() {
-  const providerValues ={};
+  const [prompt, setPrompt] = useState("");
+  const [reply, setReply] = useState("");
+  const [currthreadId, setcurrthreadId] = useState(uuidv1());
+  const [prevChats,setPrevChats] = useState([]);//stores previous chats
+  const [newChat, setNewChat] = useState(true);
+  const [allThreads,setAllThreads] = useState([]);
+
+  const providerValues = {
+    prompt,
+    setPrompt,
+    reply,
+    setReply,
+    currthreadId,
+    setcurrthreadId,
+    newChat,
+    setNewChat,
+    prevChats,
+    setPrevChats,
+    allThreads,
+    setAllThreads,
+  };
   return (
     <div className="app">
-      <MyContext.Provider values = {providerValues}>
-      <Sidebar></Sidebar>
-      <ChatWindow></ChatWindow>
+      <MyContext.Provider value={providerValues}>
+        <Sidebar></Sidebar>
+        <ChatWindow></ChatWindow>
       </MyContext.Provider>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

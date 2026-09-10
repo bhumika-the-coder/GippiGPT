@@ -6,7 +6,7 @@ const ai = new GoogleGenAI({
 const getOpenAiAPIResponse = async(message)=>{
     try {
     const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash",
+      model: "gemini-3.5-flash-lite",
       contents: message,
     });
 
