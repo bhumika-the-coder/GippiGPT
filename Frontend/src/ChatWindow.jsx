@@ -1,12 +1,28 @@
 import "./ChatWindow.css";
 import Chat from "./Chat.jsx";
 import { MyContext } from "./MyContext.jsx";
-import { useContext, useState , useEffect } from "react";
+import { useContext, useState, useEffect } from "react";
 import { BounceLoader } from "react-spinners";
+import Signup from "./Signup.jsx";
 function ChatWindow() {
-  const { prompt, setPrompt, reply, setReply, currthreadId ,prevChats,setPrevChats,setNewChat } =
-    useContext(MyContext);
+  const {
+    prompt,
+    setPrompt,
+    reply,
+    setReply,
+    currthreadId,
+    prevChats,
+    setPrevChats,
+    setNewChat,
+    showAuth,
+    setShowAuth,
+    authType,
+    setAuthType,
+} = useContext(MyContext);
+  
   const [loading, setLoading] = useState(false);
+  const [showMenu, setShowMenu] = useState(false);
+  
 
   const getReply = async () => {
     setNewChat(false);
@@ -46,33 +62,64 @@ function ChatWindow() {
   };
 
   //Appending new cht to prev chats
-  useEffect(
-    ()=>{
-      if(prompt && reply){
-        setPrevChats(prevChats=>(
-          [...prevChats,{
-            role : "user",
-            content:prompt
-          },{
-            role: "assistant",
-            content:reply
-          }]
-        ))
-      }
+  useEffect(() => {
+    if (prompt && reply) {
+      setPrevChats((prevChats) => [
+        ...prevChats,
+        {
+          role: "user",
+          content: prompt,
+        },
+        {
+          role: "assistant",
+          content: reply,
+        },
+      ]);
+    }
 
-      setPrompt("");
-    },[reply]
-  );
+    setPrompt("");
+  }, [reply]);
   return (
     <div className="chatWindow">
       <div className="navbar">
         <span>GippiGPT</span>
+
         <div className="userIconDiv">
-          <span className="userIcon">
+          <span className="userIcon" onClick={() => setShowMenu(!showMenu)}>
             <i className="fa-solid fa-user"></i>
           </span>
+
+          {showMenu && (
+            <div className="userMenu">
+              <button
+                onClick={() => {
+                  setAuthType("signup");
+                  setShowAuth(true);
+                  setShowMenu(false);
+                }}
+              >
+                Sign Up
+              </button>
+
+              <button
+                onClick={() => {
+                  setAuthType("login");
+                  setShowAuth(true);
+                  setShowMenu(false);
+                }}
+              >
+                Login
+              </button>
+            </div>
+          )}
         </div>
       </div>
+
+      {showAuth && (
+        <div className="authBox">
+          {authType === "signup" ? <Signup /> : <Login />}
+        </div>
+      )}
       <Chat />
       <BounceLoader color="#fff" loading={loading} />
       <div className="chatInput">

@@ -1,0 +1,115 @@
+import { useState,useContext } from "react";
+import { MyContext } from "./MyContext";
+import "./Signup.css";
+function Signup() {
+  const { setAuthType } = useContext(MyContext);
+  
+
+  const [formData, setFormData] = useState({
+    username: "",
+    email: "",
+    password: "",
+  });
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      const res = await fetch("http://localhost:5000/api/signup", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      console.log(data);
+
+      if (!response.ok) {
+        throw new Error(data.error || data.message || "Signup failed");
+      }
+
+      alert(data.message);
+
+      window.location.href = "http://localhost:5000/api/signup";
+    } catch (err) {
+      console.log("ERROR:", err);
+      alert(err.message);
+    }
+  };
+
+
+  return (
+    <div className="signup-wrapper">
+      <div className="signup-container">
+        <h1>Signup</h1>
+        
+        <form onSubmit={handleSubmit}>
+          <div className="signup-input-group">
+            <label>Username</label>
+            <input
+              type="text"
+              name="username"
+              placeholder="Enter your username"
+              value={formData.username}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="signup-input-group">
+            <label>Email</label>
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter your email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="signup-input-group">
+            <label>Password</label>
+            <input
+              type="password"
+              name="password"
+              placeholder="Enter your password"
+              value={formData.password}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <button type="submit" className="signup-submit">
+            Sign Up
+          </button>
+        </form>
+        <p className="signup-login">
+    Already have an account?{" "}
+    <a
+        href="#"
+        onClick={(e) => {
+            e.preventDefault();
+            setAuthType("login");
+        }}
+    >
+        Login
+    </a>
+</p>
+      </div>
+    </div>
+  );
+}
+
+export default Signup;
