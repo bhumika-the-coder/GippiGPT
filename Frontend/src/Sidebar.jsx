@@ -8,7 +8,7 @@ function Sidebar() {
     const getAllThreads = async () => {
   try {
     const response = await fetch(
-      "http://localhost:5000/api/thread",
+      "https://gippi-gpt.vercel.app/api/thread",
       {
         credentials: "include",
       }
@@ -49,7 +49,7 @@ function Sidebar() {
         setcurrthreadId(newThreadId);
 
         try{
-           const response = await fetch(`http://localhost:5000/api/thread/${newThreadId}`,{credentials:"include"});
+           const response = await fetch(`https://gippi-gpt.vercel.app/api/thread/${newThreadId}`,{credentials:"include"});
            const res = await response.json();
            setPrevChats(res);
            setNewChat(false);
@@ -61,7 +61,7 @@ function Sidebar() {
 
     const deleteThread = async(ThreadId)=>{
         try{
-            const response = await fetch(`http://localhost:5000/api/thread/${ThreadId}`,{method:"DELETE" , credentials:"include",});
+            const response = await fetch(`https://gippi-gpt.vercel.app/api/thread/${ThreadId}`,{method:"DELETE" , credentials:"include",});
             const res = await response.json();
             console.log(res);
 

@@ -126,7 +126,7 @@ function ChatWindow() {
           onClick={async () => {
             try {
               const response = await fetch(
-                "http://localhost:5000/logout",
+                "https://gippi-gpt.vercel.app/logout",
                 {
                   method: "POST",
                   credentials: "include",
