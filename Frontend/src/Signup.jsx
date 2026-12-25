@@ -1,9 +1,8 @@
-import { useState,useContext } from "react";
+import { useState, useContext } from "react";
 import { MyContext } from "./MyContext";
 import "./Signup.css";
 function Signup() {
-  const { setAuthType } = useContext(MyContext);
-  
+  const { setAuthType, setShowAuth } = useContext(MyContext);
 
   const [formData, setFormData] = useState({
     username: "",
@@ -22,7 +21,7 @@ function Signup() {
     e.preventDefault();
 
     try {
-      const res = await fetch("http://localhost:5000/api/signup", {
+      const res = await fetch("http://localhost:5000/signup", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -31,29 +30,27 @@ function Signup() {
         body: JSON.stringify(formData),
       });
 
-      const data = await response.json();
+      const data = await res.json();
 
       console.log(data);
 
-      if (!response.ok) {
+      if (!res.ok) {
         throw new Error(data.error || data.message || "Signup failed");
       }
 
       alert(data.message);
-
-      window.location.href = "http://localhost:5000/api/signup";
+      setAuthType("login");
     } catch (err) {
       console.log("ERROR:", err);
       alert(err.message);
     }
   };
 
-
   return (
     <div className="signup-wrapper">
       <div className="signup-container">
         <h1>Signup</h1>
-        
+
         <form onSubmit={handleSubmit}>
           <div className="signup-input-group">
             <label>Username</label>
@@ -96,17 +93,17 @@ function Signup() {
           </button>
         </form>
         <p className="signup-login">
-    Already have an account?{" "}
-    <a
-        href="#"
-        onClick={(e) => {
-            e.preventDefault();
-            setAuthType("login");
-        }}
-    >
-        Login
-    </a>
-</p>
+          Already have an account?{" "}
+          <a
+            href="#"
+            onClick={(e) => {
+              e.preventDefault();
+              setAuthType("login");
+            }}
+          >
+            Login
+          </a>
+        </p>
       </div>
     </div>
   );

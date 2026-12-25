@@ -2,7 +2,7 @@ import "./App.css";
 import Sidebar from "./Sidebar";
 import ChatWindow from "./ChatWindow";
 import { MyContext } from "./MyContext";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { v1 as uuidv1 } from "uuid";
 import Signup from "./Signup";
 import Login from "./Login";
@@ -17,6 +17,31 @@ function App() {
   const [showAuth, setShowAuth] = useState(false);
   const [authType, setAuthType] = useState("");
 
+  const [user, setUser] = useState(null);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const response = await fetch("http://localhost:5000/me", {
+          credentials: "include",
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          setUser(data.user);
+          setIsLoggedIn(true);
+        } else {
+          setUser(null);
+          setIsLoggedIn(false);
+        }
+      } catch (err) {
+        console.log(err);
+      }
+    };
+
+    checkAuth();
+  }, []);
   const providerValues = {
     prompt,
     setPrompt,
@@ -34,16 +59,19 @@ function App() {
     setShowAuth,
     authType,
     setAuthType,
+    user,
+    setUser,
+    isLoggedIn,
+    setIsLoggedIn,
   };
-
 
   if (showAuth) {
     return (
-        <MyContext.Provider value={providerValues}>
-            {authType === "signup" ? <Signup /> : <Login />}
-        </MyContext.Provider>
+      <MyContext.Provider value={providerValues}>
+        {authType === "signup" ? <Signup /> : <Login />}
+      </MyContext.Provider>
     );
-}
+  }
   return (
     <div className="app">
       <MyContext.Provider value={providerValues}>

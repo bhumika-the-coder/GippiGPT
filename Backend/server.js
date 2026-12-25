@@ -2,20 +2,48 @@ import express from "express";
 import "dotenv/config";
 import cors from"cors";
 import mongoose from "mongoose";
+import session from "express-session";
+import passport from "./config/passport.js";
 import chatRoutes from "./routes/chat.js";
+import authRouter from "./routes/auth.js";
+import isAuthenticated from "./middleware/authMiddleware.js";
+
 
 import { GoogleGenAI } from "@google/genai";
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+    origin: "https://gippi-gpt.vercel.app/",
+    credentials: true,
+  }));
 app.use(express.json());
+
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+  })
+);
+
+app.use(passport.initialize());
+app.use(passport.session());
+
+app.use('/', authRouter);
 
 app.use("/api",chatRoutes);
 
 
 app.get("/", (req, res) => {
   res.send("Backend is running");
+});
+
+app.get("/protected", isAuthenticated, (req, res) => {
+  res.json({
+    message: "You are authenticated",
+    user: req.user,
+  });
 });
 
 // app.post("/api/chat", async (req, res) => {

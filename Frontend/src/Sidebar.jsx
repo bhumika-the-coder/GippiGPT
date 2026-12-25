@@ -4,26 +4,38 @@ import { MyContext } from "./MyContext";
 import { v1 as uuidv1 } from "uuid";
 
 function Sidebar() {
-    const {allThreads,setAllThreads ,currThreadId, setNewChat,setPrompt,setReply,setcurrthreadId,setPrevChats} = useContext(MyContext);
-    const getAllThreads = async ()=>{
-        try{
-            const response = await fetch("http://localhost:5000/api/thread");
-            const res = await response.json();
-            const filteredData = res.map( thread => ({
-                threadId : thread.threadId, 
-                title : thread.title
-            }))
-            console.log(filteredData);
-            setAllThreads(filteredData);
-            //threadId , title
-        }catch(e){
-            console.log(e);
-        }
-    };
+    const {allThreads,setAllThreads ,currthreadId, setNewChat,setPrompt,setReply,setcurrthreadId,setPrevChats} = useContext(MyContext);
+    const getAllThreads = async () => {
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/thread",
+      {
+        credentials: "include",
+      }
+    );
+
+    const res = await response.json();
+
+    if (!response.ok) {
+      console.log("THREAD ERROR:", res.message);
+      return;
+    }
+
+    const filteredData = res.map((thread) => ({
+      threadId: thread.threadId,
+      title: thread.title,
+    }));
+
+    setAllThreads(filteredData);
+
+  } catch (e) {
+    console.log(e);
+  }
+};
 
     useEffect(()=>{
         getAllThreads();
-    },[currThreadId]);
+    },[currthreadId]);
 
     const createNewChat = () =>{
         setNewChat(true);
@@ -37,7 +49,7 @@ function Sidebar() {
         setcurrthreadId(newThreadId);
 
         try{
-           const response = await fetch(`http://localhost:5000/api/thread/${newThreadId}`);
+           const response = await fetch(`http://localhost:5000/api/thread/${newThreadId}`,{credentials:"include"});
            const res = await response.json();
            setPrevChats(res);
            setNewChat(false);
@@ -49,14 +61,14 @@ function Sidebar() {
 
     const deleteThread = async(ThreadId)=>{
         try{
-            const response = await fetch(`http://localhost:5000/api/thread/${ThreadId}`,{method:"DELETE"});
-            const res = response.json();
+            const response = await fetch(`http://localhost:5000/api/thread/${ThreadId}`,{method:"DELETE" , credentials:"include",});
+            const res = await response.json();
             console.log(res);
 
             //updated thread re-render
             setAllThreads(prev => prev.filter(thread=> thread.threadId !== ThreadId));
 
-            if(ThreadId  === currThreadId){
+            if(ThreadId  === currthreadId){
                 createNewChat();
             }
         }catch(e){

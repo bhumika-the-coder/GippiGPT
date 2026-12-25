@@ -4,25 +4,29 @@ import { MyContext } from "./MyContext.jsx";
 import { useContext, useState, useEffect } from "react";
 import { BounceLoader } from "react-spinners";
 import Signup from "./Signup.jsx";
+import Login from "./Login.jsx";
 function ChatWindow() {
   const {
-    prompt,
-    setPrompt,
-    reply,
-    setReply,
-    currthreadId,
-    prevChats,
-    setPrevChats,
-    setNewChat,
-    showAuth,
-    setShowAuth,
-    authType,
-    setAuthType,
+  prompt,
+  setPrompt,
+  reply,
+  setReply,
+  currthreadId,
+  prevChats,
+  setPrevChats,
+  setNewChat,
+  showAuth,
+  setShowAuth,
+  authType,
+  setAuthType,
+  user,
+  isLoggedIn,
+  setUser,
+  setIsLoggedIn,
 } = useContext(MyContext);
-  
+
   const [loading, setLoading] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
-  
 
   const getReply = async () => {
     setNewChat(false);
@@ -33,6 +37,7 @@ function ChatWindow() {
       headers: {
         "Content-Type": "application/json",
       },
+      credentials: "include",
       body: JSON.stringify({
         message: prompt,
         threadId: currthreadId,
@@ -90,28 +95,61 @@ function ChatWindow() {
           </span>
 
           {showMenu && (
-            <div className="userMenu">
-              <button
-                onClick={() => {
-                  setAuthType("signup");
-                  setShowAuth(true);
-                  setShowMenu(false);
-                }}
-              >
-                Sign Up
-              </button>
+  <div className="userMenu">
+    {!isLoggedIn ? (
+      <>
+        <button
+          onClick={() => {
+            setAuthType("signup");
+            setShowAuth(true);
+            setShowMenu(false);
+          }}
+        >
+          Sign Up
+        </button>
 
-              <button
-                onClick={() => {
-                  setAuthType("login");
-                  setShowAuth(true);
-                  setShowMenu(false);
-                }}
-              >
-                Login
-              </button>
-            </div>
-          )}
+        <button
+          onClick={() => {
+            setAuthType("login");
+            setShowAuth(true);
+            setShowMenu(false);
+          }}
+        >
+          Login
+        </button>
+      </>
+    ) : (
+      <>
+        <p>{user?.username}</p>
+
+        <button
+          onClick={async () => {
+            try {
+              const response = await fetch(
+                "http://localhost:5000/logout",
+                {
+                  method: "POST",
+                  credentials: "include",
+                }
+              );
+
+              const data = await response.json();
+              console.log(data);
+
+              setUser(null);
+              setIsLoggedIn(false);
+              setShowMenu(false);
+            } catch (err) {
+              console.log(err);
+            }
+          }}
+        >
+          Logout
+        </button>
+      </>
+    )}
+  </div>
+)}
         </div>
       </div>
 
