@@ -79,7 +79,7 @@ function Sidebar() {
     return ( 
         <section className="sidebar">
             <button onClick={createNewChat}>
-                <img className="logo" src="src/assets/logo.png" alt="logo"/>
+                <img className="logo" src="./src/assets/logo.png" alt="logo"/>
                 <span>
                 <i className="fa-regular fa-pen-to-square"></i>
                 </span>

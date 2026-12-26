@@ -45,7 +45,7 @@ function ChatWindow() {
     };
 
     try {
-      const resp = await fetch("http://localhost:5000/api/chat", options);
+      const resp = await fetch("https://gippi-gpt.vercel.app/api/chat", options);
 
       console.log("STATUS:", resp.status);
 
