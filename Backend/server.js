@@ -14,7 +14,7 @@ const app = express();
 
 app.use(
   cors({
-    origin: "https://gippi-gpt.vercel.app/",
+    origin: "https://gippigpt-1.onrender.com",
     credentials: true,
   }),
 );
