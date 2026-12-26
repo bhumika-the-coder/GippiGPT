@@ -7,23 +7,23 @@ import Signup from "./Signup.jsx";
 import Login from "./Login.jsx";
 function ChatWindow() {
   const {
-  prompt,
-  setPrompt,
-  reply,
-  setReply,
-  currthreadId,
-  prevChats,
-  setPrevChats,
-  setNewChat,
-  showAuth,
-  setShowAuth,
-  authType,
-  setAuthType,
-  user,
-  isLoggedIn,
-  setUser,
-  setIsLoggedIn,
-} = useContext(MyContext);
+    prompt,
+    setPrompt,
+    reply,
+    setReply,
+    currthreadId,
+    prevChats,
+    setPrevChats,
+    setNewChat,
+    showAuth,
+    setShowAuth,
+    authType,
+    setAuthType,
+    user,
+    isLoggedIn,
+    setUser,
+    setIsLoggedIn,
+  } = useContext(MyContext);
 
   const [loading, setLoading] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
@@ -45,7 +45,10 @@ function ChatWindow() {
     };
 
     try {
-      const resp = await fetch("https://gippigpt-1.onrender.com/api/chat", options);
+      const resp = await fetch(
+        "https://gippigpt-1.onrender.com/api/chat",
+        options,
+      );
 
       console.log("STATUS:", resp.status);
 
@@ -95,61 +98,69 @@ function ChatWindow() {
           </span>
 
           {showMenu && (
-  <div className="userMenu">
-    {!isLoggedIn ? (
-      <>
-        <button
-          onClick={() => {
-            setAuthType("signup");
-            setShowAuth(true);
-            setShowMenu(false);
-          }}
-        >
-          Sign Up
-        </button>
+            <div className="userMenu">
+              {!isLoggedIn ? (
+                <>
+                  <button
+                    onClick={() => {
+                      setAuthType("signup");
+                      setShowAuth(true);
+                      setShowMenu(false);
+                    }}
+                  >
+                    Sign Up
+                  </button>
 
-        <button
-          onClick={() => {
-            setAuthType("login");
-            setShowAuth(true);
-            setShowMenu(false);
-          }}
-        >
-          Login
-        </button>
-      </>
-    ) : (
-      <>
-        <p>{user?.username}</p>
+                  <button
+                    onClick={() => {
+                      setAuthType("login");
+                      setShowAuth(true);
+                      setShowMenu(false);
+                    }}
+                  >
+                    Login
+                  </button>
+                </>
+              ) : (
+                <>
+                  <p>{user?.username}</p>
 
-        <button
-          onClick={async () => {
-            try {
-              const response = await fetch(
-                "https://gippigpt-1.onrender.com/logout",
-                {
-                  method: "POST",
-                  credentials: "include",
-                }
-              );
+                  <button
+                    onClick={async () => {
+                      try {
+                        const response = await fetch(
+                          "https://gippigpt-1.onrender.com/logout",
+                          {
+                            method: "POST",
+                            credentials: "include",
+                          },
+                        );
 
-              const data = await response.json();
-              console.log(data);
+                        const data = await response.json();
+                        console.log(data);
 
-              setUser(null);
-              setIsLoggedIn(false);
-              setShowMenu(false);
-            } catch (err) {
-              console.log(err);
-            }
-          }}
-        >
-          Logout
-        </button>
-      </>
-    )}
-  </div>
-)}
+                        if (!response.ok) {
+                          throw new Error(data.message || "Logout failed");
+                        }
+
+                        setUser(null);
+                        setIsLoggedIn(false);
+                        setShowMenu(false);
+                        setAuthType("login");
+                        setShowAuth(true);
+                        setPrevChats([]);
+                      } catch (err) {
+                        console.log("Logout error:", err);
+                        alert(err.message);
+                      }
+                    }}
+                  >
+                    Logout
+                  </button>
+                </>
+              )}
+            </div>
+          )}
         </div>
       </div>
 

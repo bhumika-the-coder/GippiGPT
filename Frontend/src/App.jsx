@@ -34,6 +34,8 @@ function App() {
         } else {
           setUser(null);
           setIsLoggedIn(false);
+          setAuthType("login");
+          setShowAuth(true);
         }
       } catch (err) {
         console.log(err);
