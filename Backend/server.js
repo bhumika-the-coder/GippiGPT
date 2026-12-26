@@ -11,6 +11,9 @@ import isAuthenticated from "./middleware/authMiddleware.js";
 import { GoogleGenAI } from "@google/genai";
 
 const app = express();
+const ai = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY,
+});
 
 app.use(cors({
   origin: [
@@ -58,16 +61,22 @@ app.get("/protected", isAuthenticated, (req, res) => {
 //testing
 app.get("/test-gemini", async (req, res) => {
   try {
-    const result = await model.generateContent("Say hello");
+    const result = await ai.models.generateContent({
+      model: "gemini-2.5-flash",
+      contents: "Say hello",
+    });
+
     res.json({
       success: true,
-      response: result.response.text()
+      response: result.text,
     });
+
   } catch (error) {
     console.error("Gemini Error:", error);
+
     res.status(500).json({
       success: false,
-      error: error.message
+      error: error.message,
     });
   }
 });
