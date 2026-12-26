@@ -55,6 +55,23 @@ app.get("/protected", isAuthenticated, (req, res) => {
   });
 });
 
+//testing
+app.get("/test-gemini", async (req, res) => {
+  try {
+    const result = await model.generateContent("Say hello");
+    res.json({
+      success: true,
+      response: result.response.text()
+    });
+  } catch (error) {
+    console.error("Gemini Error:", error);
+    res.status(500).json({
+      success: false,
+      error: error.message
+    });
+  }
+});
+
 // app.post("/api/chat", async (req, res) => {
 
 // });
