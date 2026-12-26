@@ -40,7 +40,7 @@ router.get("/thread/:threadId",isAuthenticated, async (req, res) => {
   userId: req.user._id,
 });
     if (!thread) {
-      res.status(404).json({ error: "Thread is not found!" });
+      return res.status(404).json({ error: "Thread is not found!" });
     }
     res.json(thread.messages);
   } catch (err) {
@@ -58,12 +58,12 @@ router.delete("/thread/:threadId",isAuthenticated, async (req, res) => {
   userId: req.user._id,
 });
     if (!deletedThread) {
-      res.status(404).json({ error: "Thread could not found!" });
+      return res.status(404).json({ error: "Thread could not found!" });
     }
-    res.status(200).json({ success: "Thread Deleted Successfully!!" });
+    return res.status(200).json({ success: "Thread Deleted Successfully!!" });
   } catch (err) {
     console.log(err);
-    res.status(500).json({ error: "Failed to delete thread!" });
+    return res.status(500).json({ error: "Failed to delete thread!" });
   }
 });
 

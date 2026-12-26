@@ -3,7 +3,12 @@ import "./Login.css";
 import { MyContext } from "./MyContext";
 
 function Login() {
-    const { setAuthType } = useContext(MyContext);
+    const {
+    setAuthType,
+    setShowAuth,
+    setUser,
+    setIsLoggedIn
+} = useContext(MyContext);
 
     const [formData, setFormData] = useState({
         email: "",
@@ -34,13 +39,26 @@ function Login() {
 
         console.log(data);
 
-        if (!res.ok) {
-            throw new Error(
-                data.error || data.message || "Invalid email or password"
-            );
-        }
+    //     if (!res.ok) {
+    //         throw new Error(
+    //             data.error || data.message || "Invalid email or password"
+    //         );
+    //     }
 
-      alert(data.message);
+    //   alert(data.message);
+
+
+    if (!res.ok) {
+    throw new Error(
+        data.error || data.message || "Invalid email or password"
+    );
+}
+
+setUser(data.user);
+setIsLoggedIn(true);
+setShowAuth(false);
+
+alert("Login successful!");
       setAuthType("login");
     } catch (err) {
         console.log(err);
