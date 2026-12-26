@@ -45,7 +45,7 @@ function ChatWindow() {
     };
 
     try {
-      const resp = await fetch("https://gippi-gpt.vercel.app/api/chat", options);
+      const resp = await fetch("https://gippigpt-1.onrender.com/api/chat", options);
 
       console.log("STATUS:", resp.status);
 
@@ -126,7 +126,7 @@ function ChatWindow() {
           onClick={async () => {
             try {
               const response = await fetch(
-                "https://gippi-gpt.vercel.app/logout",
+                "https://gippigpt-1.onrender.com/logout",
                 {
                   method: "POST",
                   credentials: "include",

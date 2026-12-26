@@ -21,7 +21,7 @@ function Signup() {
     e.preventDefault();
 
     try {
-      const res = await fetch("https://gippi-gpt.vercel.app/signup", {
+      const res = await fetch("https://gippigpt-1.onrender.com/signup", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

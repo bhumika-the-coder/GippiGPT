@@ -8,7 +8,7 @@ function Sidebar() {
     const getAllThreads = async () => {
   try {
     const response = await fetch(
-      "https://gippi-gpt.vercel.app/api/thread",
+      "https://gippigpt-1.onrender.com/api/thread",
       {
         credentials: "include",
       }
@@ -49,7 +49,7 @@ function Sidebar() {
         setcurrthreadId(newThreadId);
 
         try{
-           const response = await fetch(`https://gippi-gpt.vercel.app/api/thread/${newThreadId}`,{credentials:"include"});
+           const response = await fetch(`https://gippigpt-1.onrender.com/api/thread/${newThreadId}`,{credentials:"include"});
            const res = await response.json();
            setPrevChats(res);
            setNewChat(false);
@@ -61,7 +61,7 @@ function Sidebar() {
 
     const deleteThread = async(ThreadId)=>{
         try{
-            const response = await fetch(`https://gippi-gpt.vercel.app/api/thread/${ThreadId}`,{method:"DELETE" , credentials:"include",});
+            const response = await fetch(`https://gippigpt-1.onrender.com/api/thread/${ThreadId}`,{method:"DELETE" , credentials:"include",});
             const res = await response.json();
             console.log(res);
 
@@ -79,7 +79,7 @@ function Sidebar() {
     return ( 
         <section className="sidebar">
             <button onClick={createNewChat}>
-                <img className="logo" src="./src/assets/logo.png" alt="logo"/>
+                <img className="logo" src=".\assets\logo.png" alt="logo"/>
                 <span>
                 <i className="fa-regular fa-pen-to-square"></i>
                 </span>

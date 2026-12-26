@@ -23,7 +23,7 @@ function App() {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const response = await fetch("https://gippi-gpt.vercel.app/me", {
+        const response = await fetch("https://gippigpt-1.onrender.com/me", {
           credentials: "include",
         });
 
