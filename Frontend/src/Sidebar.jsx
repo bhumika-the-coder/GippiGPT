@@ -2,6 +2,9 @@ import { useContext, useEffect } from "react";
 import "./Sidebar.css";
 import { MyContext } from "./MyContext";
 import { v1 as uuidv1 } from "uuid";
+import logo from "./assets/logo.png";
+
+
 
 function Sidebar() {
     const {allThreads,setAllThreads ,currthreadId, setNewChat,setPrompt,setReply,setcurrthreadId,setPrevChats} = useContext(MyContext);
@@ -79,7 +82,7 @@ function Sidebar() {
     return ( 
         <section className="sidebar">
             <button onClick={createNewChat}>
-                <img className="logo" src="/src/assets/logo.png" alt="logo"/>
+                <img src={logo} alt="GippiGPT logo" />
                 <span>
                 <i className="fa-regular fa-pen-to-square"></i>
                 </span>
