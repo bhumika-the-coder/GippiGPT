@@ -82,7 +82,7 @@ function Sidebar() {
     return ( 
         <section className="sidebar">
             <button onClick={createNewChat}>
-                <img src={logo} alt="GippiGPT logo" />
+                <img className="logo" src={logo} alt="logo"/>
                 <span>
                 <i className="fa-regular fa-pen-to-square"></i>
                 </span>
