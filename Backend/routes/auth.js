@@ -7,18 +7,17 @@ const router = express.Router();
 
 
 // SIGNUP
-router.post("/signup", async (req, res) => {
+
+router.post("/signup", async (req, res, next) => {
   try {
     const { username, email, password } = req.body;
 
-    // Check all fields
     if (!username || !email || !password) {
       return res.status(400).json({
         message: "All fields are required",
       });
     }
 
-    // Check existing user
     const existingUser = await User.findOne({ email });
 
     if (existingUser) {
@@ -27,10 +26,8 @@ router.post("/signup", async (req, res) => {
       });
     }
 
-    // Hash password
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // Create user
     const newUser = new User({
       username,
       email,
@@ -39,8 +36,20 @@ router.post("/signup", async (req, res) => {
 
     await newUser.save();
 
-    res.status(201).json({
-      message: "Signup successful",
+    // Automatically login after signup
+    req.logIn(newUser, (err) => {
+      if (err) {
+        return next(err);
+      }
+
+      return res.status(201).json({
+        message: "Signup successful",
+        user: {
+          id: newUser._id,
+          username: newUser.username,
+          email: newUser.email,
+        },
+      });
     });
 
   } catch (err) {
@@ -51,6 +60,7 @@ router.post("/signup", async (req, res) => {
     });
   }
 });
+
 
 
 router.post("/login", (req, res, next) => {

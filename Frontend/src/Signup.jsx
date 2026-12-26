@@ -2,7 +2,8 @@ import { useState, useContext } from "react";
 import { MyContext } from "./MyContext";
 import "./Signup.css";
 function Signup() {
-  const { setAuthType, setShowAuth } = useContext(MyContext);
+  const { setAuthType, setShowAuth, setUser, setIsLoggedIn } =
+    useContext(MyContext);
 
   const [formData, setFormData] = useState({
     username: "",
@@ -34,12 +35,21 @@ function Signup() {
 
       console.log(data);
 
+      // if (!res.ok) {
+      //   throw new Error(data.error || data.message || "Signup failed");
+      // }
+
+      // alert(data.message);
       if (!res.ok) {
         throw new Error(data.error || data.message || "Signup failed");
       }
 
-      alert(data.message);
-      setAuthType("login");
+      setUser(data.user);
+      setIsLoggedIn(true);
+      setShowAuth(false);
+
+      alert("Account created successfully!");
+      
     } catch (err) {
       console.log("ERROR:", err);
       alert(err.message);
